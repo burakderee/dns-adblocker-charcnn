@@ -1,0 +1,87 @@
+{
+  "dataset": {
+    "total_samples": 80000,
+    "train_samples": 56587,
+    "val_samples": 11787,
+    "test_samples": 11626,
+    "split_strategy": "GroupShuffleSplit(root_domain)"
+  },
+  "model": {
+    "name": "LightweightCharCNN",
+    "total_params": 5665,
+    "train_seconds": 30.64,
+    "epochs_ran": 15,
+    "sizes_kb": {
+      "keras_kb": 128.11,
+      "tflite_fp32_kb": 30.55,
+      "tflite_quant_kb": 21.98
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.8872,
+    "precision": 0.9576,
+    "recall": 0.7996,
+    "f1_score": 0.8715,
+    "roc_auc": 0.9391,
+    "pr_auc": 0.9519,
+    "fpr": 0.0325,
+    "confusion_matrix": {
+      "tn": 5870,
+      "fp": 197,
+      "fn": 1114,
+      "tp": 4445
+    }
+  },
+  "threshold_analysis": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.881,
+      "precision": 0.8916,
+      "recall": 0.8552,
+      "f1": 0.873,
+      "fpr": 0.0953
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8872,
+      "precision": 0.9576,
+      "recall": 0.7996,
+      "f1": 0.8715,
+      "fpr": 0.0325
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.8786,
+      "precision": 0.9855,
+      "recall": 0.7573,
+      "f1": 0.8565,
+      "fpr": 0.0102
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.8675,
+      "precision": 0.9924,
+      "recall": 0.7284,
+      "f1": 0.8401,
+      "fpr": 0.0051
+    }
+  ],
+  "latency_benchmark": {
+    "keras": {
+      "mean_ms": 15.8791,
+      "p95_ms": 19.4071,
+      "qps": 63.0
+    },
+    "tflite_fp32": {
+      "mean_ms": 0.0185,
+      "p95_ms": 0.0193,
+      "qps": 54003.5
+    },
+    "tflite_quant": {
+      "mean_ms": 0.016,
+      "p95_ms": 0.0202,
+      "qps": 62307.9
+    }
+  }
+}
